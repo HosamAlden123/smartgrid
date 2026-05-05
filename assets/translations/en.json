@@ -1,0 +1,13 @@
+{
+  "categories" : "Categories",
+  "products" : "Products",
+  "product name" : "Product Name ",
+  "description" : "Description",
+  "category name" : "Category Name ",
+  "login" : "Login",
+  "email" : "Email",
+  "password" : "Password",
+  "countinue as guest" : "Countinue as Guest",
+   "enter your email and password" : "Enter your email and password",
+     "logout" : "Logout"
+}
