@@ -6,12 +6,11 @@ import '../../../core/assets/assets.gen.dart';
 import '../../../core/style/repo.dart';
 import 'controller.dart';
 
-class SplashPage extends  StatelessWidget {
+class SplashPage extends GetView<SplashPageController> {
   const SplashPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Get.put(SplashPageController());
     return Scaffold(
       backgroundColor:StyleRepo.lightBackground,
       body: Column(

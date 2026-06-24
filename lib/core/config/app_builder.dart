@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:SmartGrid/core/config/roles.dart';
-import 'package:easy_localization/easy_localization.dart';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -10,10 +10,11 @@ import 'package:get_storage/get_storage.dart';
 
 import '../../firebase_options.dart';
 
+import '../routes/routes.dart';
 import '../services/firebase_messaging/firebase_messaging.dart';
 import '../services/rest_api/rest_api.dart';
 
-const String kStorageApp = "app_1";
+const String kStorageApp = "app_3";
 
 class AppBuilder extends GetxService {
   final GetStorage _box = GetStorage(kStorageApp);
@@ -52,25 +53,48 @@ class AppBuilder extends GetxService {
   }
 
   Future<void> init() async {
-    await _loadUserData();
+    try {
+      log('AppBuilder: Starting initialization...');
 
-    Get.put(
-      APIService(
-        token: token,
-        language: EasyLocalization.of(
-          Get.context!,
-        )!.currentLocale!.languageCode,
-      ),
-    );
+      await _loadUserData();
+      log('AppBuilder: User data loaded, role=$role');
 
-    final app = await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+      Get.put(
+        APIService(
+          token: token,
+          language: 'ar',
+        ),
+      );
+      log('AppBuilder: APIService initialized');
 
-    log("Firebase app: $app");
+      // Initialize Firebase with error handling
+      try {
+        final app = await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+        log("Firebase app: $app");
+      } catch (e) {
+        log('Firebase initialization failed: $e');
+        // Continue without Firebase
+      }
 
-    await FirebaseMessagingService.init();
+      // Initialize Firebase Messaging with error handling
+      try {
+        await FirebaseMessagingService.init();
+        log('Firebase Messaging initialized');
+      } catch (e) {
+        log('Firebase Messaging initialization failed: $e');
+        // Continue without FCM
+      }
 
-    Get.offAllNamed(role.landingPage.value);
+      log('AppBuilder: Navigating to ${role.landingPage.value}');
+      Get.offAllNamed(role.landingPage.value);
+    } catch (e, stackTrace) {
+      log('AppBuilder init error: $e');
+      log('Stack trace: $stackTrace');
+      // Fallback: navigate to login if anything fails
+      Get.offAllNamed(role.landingPage.value);
+    }
   }
+
 }

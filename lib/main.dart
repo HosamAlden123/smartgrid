@@ -1,15 +1,17 @@
 
-import 'package:easy_localization/easy_localization.dart' show EasyLocalization;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
+import 'core/biniding/binding.dart';
 import 'core/routes/routes.dart';
 import 'core/style/style.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-
+  await GetStorage.init();
   runApp(
     MyApp(),
   );
@@ -27,6 +29,7 @@ class MyApp extends StatelessWidget {
       theme: AppStyle.lightTheme,
       darkTheme: AppStyle.darkTheme,
       themeMode: ThemeMode.system,
+      initialBinding: InitialBinding(),
       //internationalization
       builder: (context, child) {
         return Directionality(

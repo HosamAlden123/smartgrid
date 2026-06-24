@@ -7,6 +7,7 @@ import '../../../core/services/rest_api/api_service.dart';
 import '../../../core/services/rest_api/constants/end_points.dart';
 import '../../../core/services/rest_api/models/request.dart';
 import '../../../core/services/rest_api/models/response_model.dart';
+import '../../../core/utils/validator.dart';
 import '../../../core/widgets/loading/loading.dart';
 
 class LoginPageController extends GetxController {
@@ -14,45 +15,35 @@ class LoginPageController extends GetxController {
 
   final formKey = GlobalKey<FormState>();
 
-  late TextEditingController phone, password;
+  late TextEditingController name, phone, governorate, city;
 
   @override
   void onInit() {
+    name = TextEditingController();
     phone = TextEditingController();
-    password = TextEditingController();
+    governorate = TextEditingController();
+    city = TextEditingController();
     super.onInit();
   }
 
-  Future<void> login() async {
-    if (!formKey.currentState!.validate()) return;
-
-    Loading.show();
-
-    await 2.delay();
-
-    ResponseModel response = await APIService.instance.request(
-      Request(
-        endPoint: EndPoints.login,
-        method: RequestMethod.post,
-        copyHeader: {"Success": true},
-        body: {"phone": phone.text, "password": password.text},
-      ),
-    );
-
-    Loading.close();
-
-    if (response.success) {
-      appBuilder.setToken(response.data['access_token']);
-      appBuilder.setRole(Roles.registeredUser);
-      Get.offAllNamed(appBuilder.role.landingPage.value);
-    } else {
-      Get.snackbar("Failure", response.message);
-    }
+  String? validateNameField(String? value) {
+    return Validator.validateName(value);
   }
 
-  Future<void> loginAsGuest() async {
-    await 2.delay();
-    appBuilder.setRole(Roles.guest);
-    Get.offAllNamed(appBuilder.role.landingPage.value);
+  String? validatePhoneField(String? value) {
+    return Validator.validatePhoneNumber(value);
+  }
+
+  String? validateGovernorateField(String? value) {
+    return Validator.validateGovernorate(value);
+  }
+
+  @override
+  void onClose() {
+    name.dispose();
+    phone.dispose();
+    governorate.dispose();
+    city.dispose();
+    super.onClose();
   }
 }

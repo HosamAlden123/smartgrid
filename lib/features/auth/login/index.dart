@@ -2,15 +2,15 @@ import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-
-
 import '../../../core/assets/assets.gen.dart';
 import '../../../core/routes/routes.dart';
 import '../../../core/style/repo.dart';
+import '../../../core/utils/validator.dart';
 import '../../../core/widgets/buttons/elevated_button.dart';
-import '../../../core/widgets/buttons/text_fild.dart';
+import 'controller.dart';
 
-class LoginPage extends StatelessWidget {
+
+class LoginPage extends GetView<LoginPageController> {
   const LoginPage({super.key});
 
   @override
@@ -47,7 +47,9 @@ class LoginPage extends StatelessWidget {
                     color: StyleRepo.lightBackground,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Column(
+                  child: Form(
+                    key: controller.formKey,
+                    child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text("تسجيل الدخول ",
@@ -64,6 +66,8 @@ class LoginPage extends StatelessWidget {
                       ),
                         Gap(6),
                         TextFormField(
+                          controller: controller.name,
+                          validator: controller.validateNameField,
                           style: TextStyle(
                             fontSize: 12,
                             color: StyleRepo.black
@@ -111,7 +115,10 @@ class LoginPage extends StatelessWidget {
                           fontWeight: FontWeight.w500),
                       ),
                         Gap(6),
-                        TextField(
+                        TextFormField(
+                          controller: controller.phone,
+                          validator: controller.validatePhoneField,
+                          keyboardType: TextInputType.phone,
                           style: TextStyle(
                               fontSize: 12,
                               color: StyleRepo.black
@@ -158,57 +165,48 @@ class LoginPage extends StatelessWidget {
                             fontWeight: FontWeight.w500),
                       ),
                       Gap(6),
-                      CustomDropdown<String>(
-                        hintText: 'اختر المحافظة',
-                        items: const [
-                          'دمشق',
-                          'حلب',
-                          'حمص',
-                          'حماة',
-                          'اللاذقية',
-                          'طرطوس',
-                          'دير الزور',
-                          'الرقة',
-                          'السويداء',
-                        ],
-                        onChanged: (value) {
-                          print(value);
-                        },
-
-                        decoration: CustomDropdownDecoration(
-                           prefixIcon: Icon(Icons.location_on,color: StyleRepo.grey,),
-                          closedBorderRadius: BorderRadius.circular(25),
-
-                          expandedBorderRadius: BorderRadius.circular(20),
-
-                          closedFillColor: Colors.white,
-
-                          expandedFillColor: Colors.white,
-
+                      TextFormField(
+                        controller: controller.governorate,
+                        validator: controller.validateGovernorateField,
+                        readOnly: true,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+                          hintText: 'اختر المحافظة',
                           hintStyle: TextStyle(
-                            color: StyleRepo.grey,
-                            fontSize: 14,
+                            fontSize: 12,
+                            color: StyleRepo.grey.shade400
                           ),
-
-                          headerStyle: TextStyle(
-                            color: StyleRepo.black,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w500,
+                          fillColor: StyleRepo.grey.shade50,
+                          prefixIcon: Icon(Icons.location_on,color: StyleRepo.grey,),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(28),
+                              borderSide: BorderSide(
+                                  color: StyleRepo.grey.shade300
+                              )
                           ),
-
-                          listItemStyle: TextStyle(
-                            color: StyleRepo.black,
-                            fontSize: 14,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(28),
+                              borderSide: BorderSide(
+                                  color: StyleRepo.grey.shade300
+                              )
                           ),
-
-                          closedBorder: Border.all(
-                            color: Colors.grey.shade400,
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(28),
+                              borderSide: BorderSide(
+                                  color: StyleRepo.grey.shade300
+                              )
                           ),
-
-                          expandedBorder: Border.all(
-                            color: StyleRepo.primary,
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(28),
+                              borderSide: BorderSide(
+                                  color: StyleRepo.grey.shade300
+                              )
                           ),
+                          suffixIcon: Icon(Icons.arrow_drop_down,color: StyleRepo.grey,),
                         ),
+                        onTap: () {
+                          _showGovernorateDialog(context);
+                        },
                       ),
                       Gap(10),
                       Text("اسم المدينة",
@@ -217,7 +215,9 @@ class LoginPage extends StatelessWidget {
                             fontWeight: FontWeight.w500),
                       ),
                       Gap(6),
-                      TextField(
+                      TextFormField(
+                        controller: controller.city,
+                        validator: controller.validateNameField,
                         style: TextStyle(
                             fontSize: 12,
                             color: StyleRepo.black
@@ -261,7 +261,9 @@ class LoginPage extends StatelessWidget {
                       Center(
                         child: AppElevatedButton(
                             onPressed: (){
-                              Get.offAllNamed(Pages.home.value);
+                              if (controller.formKey.currentState!.validate()) {
+                                Get.offAllNamed(Pages.otp.value);
+                              }
                             },
                              style: ButtonStyle(
                                padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 75,vertical: 10)),
@@ -272,10 +274,48 @@ class LoginPage extends StatelessWidget {
                         ),
                       )
                     ],
+                    ),
                   ),
                 ),
               )
             ]
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showGovernorateDialog(BuildContext context) {
+    final governorates = const [
+      'دمشق',
+      'حلب',
+      'حمص',
+      'حماة',
+      'اللاذقية',
+      'طرطوس',
+      'دير الزور',
+      'الرقة',
+      'السويداء',
+    ];
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('اختر المحافظة'),
+        content: SizedBox(
+          width: double.minPositive,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: governorates.length,
+            itemBuilder: (context, index) {
+              return ListTile(
+                title: Text(governorates[index]),
+                onTap: () {
+                  controller.governorate.text = governorates[index];
+                  Navigator.of(context).pop();
+                },
+              );
+            },
           ),
         ),
       ),

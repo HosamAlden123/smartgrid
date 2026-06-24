@@ -81,31 +81,30 @@ class InstantConsumptionCard extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // رسم القوس الخلفي الرمادي والقوس الأمامي البرتقالي التفاعلي
                 SizedBox(
                   width: 200,
-                  height: 120, // منخفض الارتفاع لأن الرسم عبارة عن نصف دائرة علوي فقط
+                  height: 120,
                   child: CustomPaint(
                     painter: _GaugePainter(
                       percentage: sweepPercentage,
-                      arcColor: const Color(0xFFF57C00), // البرتقالي المتناسق مع الواجهة
-                      backgroundColor: const Color(0xFFECEFF1), // خلفية القوس الرمادية
+                      arcColor: const Color(0xFFF57C00),
+                      backgroundColor: const Color(0xFFECEFF1),
                     ),
                   ),
                 ),
 
-                // الأرقام الموضحة داخل القوس
+
                 Positioned(
-                  bottom: 5, // رفع الأرقام لتقبع في بؤرة القوس السفلى تماماً كالتصميم
+                  bottom: 5,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        _formatNumber(currentWatts.toInt()), // تنسيق الرقم مع الفواصل
+                        _formatNumber(currentWatts.toInt()),
                         style: const TextStyle(
                           fontSize: 38,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFFF57C00), // نفس لون القوس البرتقالي
+                          color: Color(0xFFF57C00),
                           height: 1.0,
                         ),
                       ),
@@ -130,12 +129,12 @@ class InstantConsumptionCard extends StatelessWidget {
     );
   }
 
-  // دالة لتحويل الأرقام العادية إلى تنسيق هندي/عربي مع فواصل (مثال: 1056 تصبح ١,٠٥٦)
+
   String _formatNumber(int number) {
     final String text = number.toString();
     final buffer = StringBuffer();
 
-    // تحويل الأرقام الإنجليزية إلى الأرقام العربية المشرقية المستعملة في التصميم
+
     const englishToArabic = {
       '0': '٠', '1': '١', '2': '٢', '3': '٣', '4': '٤',
       '5': '٥', '6': '٦', '7': '٧', '8': '٨', '9': '٩'
@@ -152,9 +151,7 @@ class InstantConsumptionCard extends StatelessWidget {
   }
 }
 
-// =========================================================================
-// الرسام المخصص لتصميم القوس الدائري كعداد الطاقة (Gauge Meter Painter)
-// =========================================================================
+
 class _GaugePainter extends CustomPainter {
   final double percentage;
   final Color arcColor;
@@ -168,18 +165,17 @@ class _GaugePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double strokeWidth = 14.0; // سماكة خط القوس كالتصميم تماماً
-    final Offset center = Offset(size.width / 2, size.height); // نقطة الارتكاز أسفل المنتصف
+    final double strokeWidth = 14.0;
+    final Offset center = Offset(size.width / 2, size.height);
     final double radius = size.width / 2 - strokeWidth / 2;
 
-    // 1. رسم القوس الخلفي الأساسي (الرمادي الخفيف الباهت)
+
     final Paint bgPaint = Paint()
       ..color = backgroundColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round; // حواف دائرية ناعمة لنهاية القوس
+      ..strokeCap = StrokeCap.round;
 
-    // يبدأ الرسم من زاوية 180 درجة (اليسار) ويمتد بمقدار 180 درجة كاملة باتجاه اليمين
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       math.pi,
@@ -188,7 +184,7 @@ class _GaugePainter extends CustomPainter {
       bgPaint,
     );
 
-    // 2. رسم القوس التفاعلي الملون (البرتقالي بناءً على الاستهلاك الحالي)
+
     if (percentage > 0) {
       final Paint activePaint = Paint()
         ..color = arcColor
@@ -199,7 +195,7 @@ class _GaugePainter extends CustomPainter {
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: radius),
         math.pi,
-        math.pi * percentage, // يتحرك بمقدار النسبة المئوية المحسوبة للواط الحالي
+        math.pi * percentage, 
         false,
         activePaint,
       );
