@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "252332078114",
+    "firebase_url": "https://smartgrid-e9bc9-default-rtdb.firebaseio.com",
+    "project_id": "smartgrid-e9bc9",
+    "storage_bucket": "smartgrid-e9bc9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:252332078114:android:2586673ea3b955208a467b",
+        "android_client_info": {
+          "package_name": "com.example.smartgridnew"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "252332078114-14tudn3rbls7uv28o5om54poi8mlirf3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.smartgridnew",
+            "certificate_hash": "0570a4576f6be06c6700eab0a396b80d73b74937"
+          }
+        },
+        {
+          "client_id": "252332078114-tjbsvv3k113p886kbr6tn96qop3enf2j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeTdWhn-vPIUO8yIUTSW1cvvHcJT8x8Eg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "252332078114-tjbsvv3k113p886kbr6tn96qop3enf2j.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "252332078114-l98sjt22ulfiquc51km3rcca6030s1hu.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartgrid"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,13 @@
+{
+  "categories" : "الفئات",
+   "products" : "المنتجات",
+   "product name" : "اسم المنتج",
+   "description" : "الوصف",
+    "category name" : "اسم الفئة",
+    "login" : " تسجيل دخول",
+    "email" : "البريد الالكتروني",
+    "password" : "كلمه المرور",
+    "countinue as guest" : "استمر كضيف",
+  "enter your email and password" : "ادخل البريد الالكتروني وكلمه المرور",
+  "logout" : "تسجيل الخروج"
+}
